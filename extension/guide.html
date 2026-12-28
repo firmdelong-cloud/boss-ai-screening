@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>使用教程 · BOSS AI 筛选助手</title>
+<meta name="description" content="免费下载 BOSS AI 筛选助手 Chrome 插件。在推荐牛人列表搜索经历、对比人选、导出 CSV，按需接入 AI 查看评分明细和面试追问。含安装教程与可交互示例。">
+<meta name="theme-color" content="#002fa7">
+
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="learn.css"><script src="learn.js" defer></script>
+</head>
+<body id="top" class="offline">
+<header><div class="wrap nav"><a class="id" href="#top"><img width="35" height="35" alt="" src="mark.svg">BOSS AI 筛选助手</a><nav aria-label="页面导航"><a href="#install" class="hide-sm">安装与更新</a><a href="#help">常见问题</a><a href="side_panel.html?settings" class="btn">筛选设置 ↗</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap intro"><div><div class="over">Chrome 扩展 <span>/</span> 0.7.3</div><h1>在「推荐牛人」里找到相关经历</h1><p class="lead">从一次关键词搜索开始，再看评分依据，准备好下一次面试要问的问题。</p></div><div class="buttons"><a class="btn" href="#search">开始练习 ↓</a><a class="btn secondary" href="https://hyperaigc.com/boss/#video" target="_blank" rel="noopener noreferrer">看 48 秒演示 ↗</a></div></div></section>
+<section class="wrap learn" id="guide">
+<div class="heading"><div><div class="over">使用教程 <span>/</span> 5 个步骤</div><h2>跟着做一遍</h2></div><p>用虚构人选练习，演示不会调用 AI。</p></div>
+<div class="lessonGrid">
+<nav class="chapters" aria-label="教程目录">
+<a href="#install"><small>01</small>安装到 Chrome</a>
+<a href="#search"><small>02</small>按经历找人</a>
+<a href="#score"><small>03</small>看评分和依据</a>
+<a href="#follow"><small>04</small>下滑自动补评</a>
+<a href="#compare"><small>05</small>对比与导出</a>
+</nav>
+<div class="course">
+<article id="install">
+<h3>把工具栏装到推荐列表</h3>
+<p>在电脑上解压 ZIP，把文件夹放到固定位置。安装后请保留这个文件夹，Chrome 需要从这里读取插件。</p>
+<div class="install">
+<div class="browser"><div class="address"><i></i><code>chrome://extensions/</code><button class="copy small" data-copy="chrome://extensions/">复制地址</button></div>
+<div class="chrome"><b>扩展程序</b><span>开发者模式 <i class="switch"></i></span></div>
+<div class="bar"><span>加载已解压的扩展程序</span><span>更新</span></div>
+<div class="folder"><svg width="36" height="29" viewBox="0 0 36 29" fill="none" aria-hidden="true"><path fill="#75A5FF" d="M0 4Q0 0 4 0H15L19 5H32Q36 5 36 9V26H0Z"/><rect y="9" width="36" height="20" rx="3" fill="#002fa7"/></svg><span>选择解压后的文件夹<small>打开后应能直接看到 manifest.json</small></span></div>
+</div>
+<ol><li>复制图中的地址，粘贴到 Chrome 地址栏并回车。</li><li>打开右上角「开发者模式」，点击「加载已解压的扩展程序」。</li><li>选择包含 <code>manifest.json</code> 的文件夹。看到插件已启用后，回到 BOSS 招聘端，刷新「推荐牛人」。</li></ol>
+</div>
+<p class="tip">升级旧版时，先导出需要的结果。将新版解压到原扩展目录，在扩展管理页点插件的「重新加载」，再刷新 BOSS 页面。</p>
+</article>
+<article id="search">
+<h3>谁做过直通车投放？</h3>
+<p>打开「推荐牛人」，在职位右侧的搜索框输入关键词。插件只筛选当前已加载的人选，输入多个词时用逗号隔开，匹配其中一个就会显示。</p>
+<div class="stage">
+<div class="stageTitle"><b>电商运营</b><span>本地筛选示例</span></div>
+<div class="query"><input aria-label="练习搜索" type="search" placeholder="输入「直通车」试一试" maxlength="80" autocomplete="off"><button id="try">试搜直通车</button><button class="secondary" id="clear">清空</button></div>
+<div id="count" aria-live="polite"></div>
+<div id="candidates"></div></div>
+<p class="tip">命中关键词只能说明资料里提到了它。看看原文写的是「独立管理」还是「协助执行」，再决定面试时问什么。</p>
+</article>
+<article id="score">
+<h3>点开一个分数，核对原文</h3>
+<p>在插件「筛选设置」里选择服务商，填入自己的 API Key，点击「保存 AI 服务配置」。默认使用当前岗位，也可填写具体要求后点「保存岗位」。<a href="deepseek_key_tutorial.html">查看密钥配置步骤 ↗</a></p>
+<p>回到列表，先点「只评此人」或「AI 评分」，核对岗位、人数和服务商再确认。评分结束后，点击下面的两个选项试一试。</p>
+<div class="stage"><div class="stageTitle"><b>林 · 天猫运营</b><span>虚构评分示例</span></div>
+<blockquote>独立管理直通车预算，按周复盘转化率。</blockquote>
+<div class="scoreBar"><strong>82 分</strong><button class="small" id="evidence" aria-pressed="true">评分明细</button><button id="question" class="small" aria-pressed="false">建议追问</button></div>
+<div id="proof"><div class="measures"></div><p>原文提到独立管理预算和复盘频率，没说明预算规模，也没给出调整前后的转化数据。</p></div>
+<div id="ask" hidden><b>上一次投放没有达标，你是怎么调整预算的？</b><p>接着核实当期预算、个人负责的部分，以及调整前后的结果。</p></div></div>
+<p class="tip">「分数筛选」可按区间或顺序浏览已评分的人选。未评、未达条件和失败都不计为零分。分数仅供参考，请结合原文和沟通情况人工复核。</p>
+</article>
+<article id="follow">
+<h3>向下滑动，怎样让新人也出分？</h3>
+<p>在「全部」或「未评」中点「AI 评分」，勾选「下滑时自动评分新加载的人选」，确认额外上限，点击「开始评分并下滑续评」。如果首批已经评完，直接点「自动补评」选择「仅后续新增人选」。</p>
+<div class="stage"><div class="stageTitle"><b>首批已评 15 人</b><span>下滑效果模拟</span></div>
+<label class="follow"><input id="auto" type="checkbox">下滑时自动评分新加载的人选</label>
+<div class="followStats"><span>已加载<b id="loaded">15</b></span><span>已评<b id="done">15</b></span><span>未评<b id="todo">0</b></span></div>
+<div class="query"><button id="add">模拟下滑加载 15 人</button><button id="reset" class="secondary">重置</button></div><p id="sim" aria-live="polite">先试一次下滑，再勾选续评对比效果。</p></div>
+<p>续评默认关闭。随首批一起开启时，默认额外最多 15 人、20 次请求。单独开启「自动补评」时默认 5 人、7 次请求。两种入口都可调整，任一上限达到就停止。网络重试和格式修复也占用请求次数。</p>
+<p class="tip">切换标签、岗位、分组或搜索条件可能停止续评。卡片身份无法核对时需手动补评。若列表加载过久，先等人数稳定，再核对未评范围后继续。</p>
+</article>
+<article id="compare">
+<h3>把两个人的经历放在一起看</h3>
+<p>在每张人选卡片下方勾选「加入对比」，选好 2 至 4 人，点工具栏「人选对比」。面试前，重点看清各自的职责和需要核实的问题。</p>
+<div class="stage"><div class="stageTitle"><b>人选对比</b><span>虚构资料</span></div>
+<table><thead><tr><th>对比项</th><th>林 · 天猫运营</th><th>周 · 推广专员</th></tr></thead><tbody><tr><th>经历</th><td>独立管理投放</td><td>协助执行投放</td></tr><tr><th>命中词</th><td>直通车</td><td>直通车</td></tr><tr><th>追问</th><td>如何调整预算？</td><td>具体负责哪一环？</td></tr></tbody></table>
+<a href="example.csv" class="btn secondary" download="人选对比-虚构示例.csv">下载示例 CSV ↓</a></div>
+<p>在「更多 → 批量导出」里选当前分组、本页全部、已标记或对比人选，导出 CSV。展开个人明细可导出 HTML 报告。</p>
+<p class="tip">刷新或关闭前请先导出需要的结果，妥善保管含有个人信息的文件。标记和对比勾选不会随刷新保留。</p>
+</article>
+<div class="arrows"><a id="prev" href="#install">← 上一步</a><a id="next" href="#search">下一步 →</a></div>
+</div></div>
+</section>
+<section class="wrap faq" id="help">
+<div><div class="over">常见问题</div><h2>使用中遇到问题？</h2><p>当前版本　0.7.3</p></div>
+<div class="questions">
+<details><summary>插件完全免费吗？需要开通会员吗？</summary><p>插件免费下载和使用，无需购买插件会员。本地关键词筛选、标记、对比、导出不需要 API 密钥。使用 AI 评分、完整简历 AI 分析或测试评分，需要自备密钥，所选服务商可能按量收费。</p></details>
+<details><summary>为什么没有工具栏，或保存密钥后仍不能评分？</summary><p>先确认使用桌面版 Chrome、扩展已启用，并打开招聘端的「推荐牛人」。等候选卡片出现后再检查。设置中可用「测试评分」提交一份虚构资料，检查密钥、余额或模型配置，测试也可能计费。岗位冲突时，先选定本次使用的要求。</p></details>
+<details><summary>只评了第一批，后续人选为什么没有分数？</summary><p>普通评分只处理确认时的名单，每批最多 120 人。自动补评需单独开启，停用、到限或条件变化后要重新确认。<a href="#follow">查看下滑续评示例</a>。</p></details>
+<details><summary>「结果待确认」可以直接重试吗？</summary><p>这表示已发出请求但没收到完整结果。先查看服务商的用量记录，确认可以接受再次计费，再点「确认重评」。明确失败的项目可以单独重试。</p></details>
+<details><summary>资料发给谁？刷新后分数还在吗？</summary><p>本地筛选不调用模型。确认 AI 分析后，相关职业资料会发送给所选服务商。请确认有权处理这些资料，按需提交，使用前核对服务商与范围。插件不会自动联系候选人。</p><p>符合核对条件的成功评分仅在同一标签页的浏览器会话内暂存，最多 240 条、最长 2 小时。可通过「更多」清空。完整简历的本地简历库默认关闭，需单独开启。</p></details>
+<details><summary>可以用手机安装吗？</summary><p>手机可以观看演示和阅读教程。请在电脑上用 Chrome 下载、解压并安装。请遵守所在组织的浏览器管理要求，仅加载来自可信来源的插件。</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><span>BOSS AI 筛选助手 · 独立开发的辅助工具，与 BOSS 直聘官方无隶属关系。</span><a href="#top">回到顶部 ↑</a></div></footer>
+</body></html>

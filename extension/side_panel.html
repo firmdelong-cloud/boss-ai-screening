@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOSS AI 筛选助手</title>
+  <link rel="stylesheet" href="side_panel.css">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <header class="header">
+    <h1><img src="assets/helper-32.png" width="26" height="26" alt=""> <span id="title">简历分析</span></h1><a id="goSettings" href="side_panel.html?settings" target="_blank" rel="noopener">筛选设置</a>
+    <a id="resumeLibraryLink" class="header-resume-review-link" href="resume_review.html" target="_blank" rel="noopener noreferrer" hidden>简历库</a>
+  </header>
+
+  <div id="deepseekMissingBanner" class="missing-provider-banner" role="alert" hidden>
+    <span>完整简历分析需配置 AI 服务。列表查词、对比和导出可直接使用。</span>
+    <button id="openDeepseekConfig" type="button" class="compact-button">配置</button>
+  </div>
+
+  <dialog id="testDialog" class="unsaved-dialog">
+    <h2>测试评分</h2>
+    <p id="testDestination"></p>
+    <p>仅提交 1 份内置的虚构电商运营资料，调用 1 次 API，可能产生少量费用。不会读取 BOSS 候选人或保存分数。</p>
+    <div class="dialog-actions"><button id="testCancel" type="button" class="secondary">取消</button><button id="testConfirm" type="button">开始测试</button></div>
+  </dialog>
+  <main>
+    <div id="actionFeedback" class="action-feedback" role="status" aria-live="polite" hidden></div>
+    <details id="configDetails" class="section config-details">
+      <summary>岗位和 AI 服务</summary>
+      <div class="config-entry-grid">
+        <details id="jobConfigDetails" class="config-entry">
+          <summary>自定义岗位（可选）</summary>
+          <div class="config-content">
+            <p class="inline-note">默认按 BOSS 当前职位评分。想固定评分标准时，再保存自定义岗位。</p>
+            <div class="job-profile-toolbar">
+              <label>已配置岗位
+                <select id="jobProfileSelect">
+                  <option value="">使用 BOSS 当前职位</option>
+                </select>
+              </label>
+              <div class="job-profile-actions">
+                <button id="newJobProfile" type="button" class="secondary compact-button">新建岗位</button>
+                <button id="deleteJobProfile" type="button" class="secondary compact-button" disabled>删除当前</button>
+              </div>
+            </div>
+            <label>岗位配置名称<input id="jobProfileName" maxlength="120" placeholder="默认使用岗位名称；没有时请手动填写"></label>
+            <div class="inline-help-control">
+              <label class="checkbox-label"><input id="persistJobProfile" type="checkbox" checked> 保存到本设备</label>
+              <button id="toggleJobProfileStorageHint" type="button" class="secondary compact-icon-button" title="查看保存说明" aria-label="查看保存说明" aria-expanded="false" aria-controls="jobProfileStorageHint">?</button>
+            </div>
+            <p id="jobProfileStorageHint" class="notice inline-disclosure" hidden>已勾选：重启浏览器后仍可使用；取消勾选：仅保留在当前浏览器会话。</p>
+            <div class="config-two-column">
+              <label>岗位名称（可选）<input id="jobTitle" maxlength="160" placeholder="电商运营"></label>
+              <label>工作地点（可选）<input id="locations" maxlength="240" placeholder="临沂"></label>
+            </div>
+            <div class="keyword-config-block">
+              <div class="field-label-row">
+                <label for="titleKeywords">目标关键词（可选）</label>
+                <button id="toggleKeywordRulePanel" type="button" class="secondary compact-icon-button" title="设置关键词命中规则" aria-label="设置关键词命中规则" aria-expanded="false" aria-controls="keywordRulePanel">规则</button>
+              </div>
+              <textarea id="titleKeywords" maxlength="1200" rows="2" placeholder="留空时不按关键词排除人选"></textarea>
+              <div id="keywordRulePanel" class="inline-option-panel" hidden>
+                <label>关键词命中规则
+                <select id="keywordMatchRule">
+                  <option value="MATCH_ANY_ONE">命中任意 1 个</option>
+                  <option value="MATCH_AT_LEAST_TWO">命中至少 2 个</option>
+                  <option value="MATCH_ALL">全部命中</option>
+                </select>
+                </label>
+                <p id="keywordRuleHint" class="notice">根据所选规则判断关键词是否达标；支持逗号、中文逗号、分号和换行分隔。</p>
+              </div>
+            </div>
+            <div class="field-with-action">
+              <label>岗位要求（可选）<textarea id="mustHave" maxlength="1200" rows="3" placeholder="例如：能独立负责店铺投放并复盘。请只填写与岗位相关的要求。"></textarea></label>
+              <button id="optimizeJobRequirements" type="button" class="secondary icon-button" title="AI 优化岗位要求" aria-label="AI 优化岗位要求">优化</button>
+            </div>
+            <p id="jobRequirementsFeedback" class="inline-note">优化结果会先进入可编辑草稿，确认后再采用。</p>
+            <div id="jobRequirementsDraftPanel" class="job-requirements-draft" hidden>
+              <div class="draft-heading">
+                <strong>AI 优化草稿</strong>
+                <span class="inline-note">可编辑，采用后才会写入岗位要求</span>
+              </div>
+              <textarea id="jobRequirementsDraft" maxlength="1200" rows="3" aria-label="AI 优化岗位要求草稿"></textarea>
+              <div class="draft-actions">
+                <button id="applyJobRequirementsDraft" type="button">采用草稿</button>
+                <button id="discardJobRequirementsDraft" type="button" class="secondary">放弃草稿</button>
+              </div>
+            </div>
+            <div class="actions config-actions">
+              <button id="saveSettings">保存岗位</button>
+            </div>
+          </div>
+        </details>
+
+        <details id="deepseekConfigDetails" class="config-entry">
+          <summary class="config-entry-heading">
+            <span class="config-entry-title">
+              <span>AI 服务配置</span>
+              <span id="deepseekProviderIndicator" class="provider-status-indicator unconfigured" role="status" aria-label="AI 服务未配置" title="AI 服务未配置">可选</span>
+            </span>
+          </summary>
+          <div class="config-content">
+            <div class="deepseek-stack">
+              <label>AI 服务
+                <select id="aiProviderSelect">
+                  <option value="deepseek">DeepSeek</option>
+                  <option value="openai">OpenAI</option>
+                  <option value="moonshot">Moonshot / Kimi</option>
+                  <option value="zhipu">智谱 GLM</option>
+                  <option value="qwen">通义千问</option>
+                  <option value="custom-openai-compatible">自定义 OpenAI 兼容服务</option>
+                </select>
+              </label>
+              <details class="advanced"><summary>接口与模型</summary><label>API URL
+                <input id="aiEndpoint" type="url" autocomplete="off" maxlength="500" placeholder="https://api.example.com/v1/chat/completions">
+              </label>
+              <label>模型
+                <input id="aiModel" type="text" autocomplete="off" maxlength="160" placeholder="填写服务商提供的模型名">
+              </label>
+              </details><label>API Key<input id="deepseekApiKey" type="password" autocomplete="off" maxlength="240" placeholder="输入后不会回显"></label>
+              <label>保存方式
+                <select id="deepseekStorageModeSelect">
+                  <option value="DEVICE">本设备（推荐）</option>
+                  <option value="SESSION">本次会话</option>
+                </select>
+              </label>
+              <button id="saveDeepseekApiKey">保存 AI 服务配置</button>
+              <div class="provider-tools">
+                <button id="testScoring" class="secondary" type="button" disabled>测试评分</button>
+                <button id="clearDeepseekApiKey" class="secondary" type="button">清除密钥</button>
+              </div>
+              <p id="testScoringResult" role="status" hidden></p>
+            </div>
+            <p id="deepseekProviderStatus" class="inline-note">未配置</p>
+            <p id="aiProviderUrlHint" class="notice">URL 必须是 HTTPS 的 OpenAI-compatible Chat Completions 地址；自定义域名首次保存时会请求浏览器授权。</p>
+            <p class="notice">Key 和服务配置仅保存在当前浏览器配置中，不会进入候选人数据或日志。</p>
+            <p class="warning">请仅在可信的个人电脑上使用“记住在本设备”。不要在公共或共享电脑上保存 API Key。</p>
+            <div class="actions tutorial-actions">
+              <button id="openDeepseekKeyTutorial" type="button" class="secondary tutorial-button">DeepSeek API Key 教程</button>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="resume-library-feature-control">
+        <div>
+          <strong>简历库（可选）</strong>
+          <p id="resumeLibraryFeatureHint" class="inline-note">默认关闭；当前完整简历仍可直接分析，不会保存到简历库。</p>
+        </div>
+        <label class="switch-control">
+          <input id="enableResumeLibrary" type="checkbox" role="switch" aria-label="启用简历库">
+          <span class="switch-track" aria-hidden="true"></span>
+          <span class="switch-label-text">开启</span>
+        </label>
+      </div>
+    </details>
+
+    <details id="currentResumeReviewDetails" class="section module-details">
+      <summary>当前完整简历分析</summary>
+      <div class="module-content">
+        <section class="current-resume-probe" aria-labelledby="currentResumeProbeHeading">
+          <div class="current-resume-probe-heading">
+            <div>
+              <h3 id="currentResumeProbeHeading">读取已打开的简历</h3>
+              <p class="inline-note">先在 BOSS 中手动打开完整简历。验证只返回页数和文字量；深入分析会在本地移除敏感信息后调用已配置的 AI。</p>
+            </div>
+            <div class="current-resume-actions">
+              <button id="probeCurrentResumeTextLayer" type="button" class="secondary compact-button">验证当前简历</button>
+              <button id="runCurrentResumeReview" type="button" class="compact-button">深入分析</button>
+            </div>
+          </div>
+          <p id="currentResumeProbeStatus" class="current-resume-probe-status" role="status" aria-live="polite">尚未验证。</p>
+          <p id="currentResumeReviewStatus" class="current-resume-review-status" role="status" aria-live="polite">尚未分析。</p>
+          <div id="currentResumeReviewResult" class="current-resume-review-result" hidden></div>
+          <div class="current-resume-review-footer">
+            <button id="importCurrentResumeToLibrary" type="button" class="secondary compact-button" hidden>导入到简历库</button>
+          </div>
+        </section>
+      </div>
+    </details>
+
+  </main>
+  <dialog id="unsavedJobProfileDialog" class="unsaved-dialog">
+    <form method="dialog">
+      <h2>当前岗位有未保存修改</h2>
+      <p>切换岗位前如何处理当前修改？</p>
+      <div class="dialog-actions">
+        <button id="saveAndSwitchJobProfile" value="save">保存并切换</button>
+        <button id="discardAndSwitchJobProfile" value="discard" class="secondary">不保存并切换</button>
+        <button id="cancelSwitchJobProfile" value="cancel" class="secondary">取消</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="provider_catalog.js"></script>
+  <script src="settings_schema.js"></script>
+  <script src="runtime_state.js"></script>
+  <script src="message_protocol.js"></script>
+  <script src="ui_text_zh_cn.js"></script>
+  <script src="side_panel.js"></script>
+</body>
+</html>

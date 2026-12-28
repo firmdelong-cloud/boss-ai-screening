@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>BOSS 筛选助手</title><link rel="stylesheet" href="popup.css"><body><svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3.2 6.5 7.1 1-5.1 5 1.2 7.1-6.4-3.4-6.4 3.4 1.2-7.1-5.1-5 7.1-1Z"/></symbol>
+<symbol id="face" viewBox="0 0 48 48"><circle cx="24" cy="14" r="11"/><path d="M1 48C3 21 45 21 47 48Z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5M7 10l2 2 4-4"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M3 21h18M5 17v-5h2v5m4 0V4h2v13m4 0V8h2v9"/></symbol>
+<symbol id="compareicon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 5v14M4 9h16M6 13h3m6 0h3M6 16h3m6 0h3"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 14v6h16v-6"/></symbol>
+<symbol id="switch" viewBox="0 0 24 24"><path d="M3 6h9m5 0h4M3 12h4m5 0h9M3 18h9m5 0h4"/><circle cx="14.5" cy="6" r="2.4"/><circle cx="9.5" cy="12" r="2.4"/><circle cx="14.5" cy="18" r="2.4"/></symbol>
+<symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20c0-8 14-8 14 0m0-16c5 0 5 8 0 8m1 2q5 1 5 6"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.5 8.5 0 1 1 2 7"/></symbol>
+<symbol id="ask" viewBox="0 0 24 24"><path d="M3 5q0-2 2-2h14q2 0 2 2v11q0 2-2 2h-9l-6 4v-4q-1 0-1-2Z"/><path d="M7 9h10M7 13h6"/></symbol>
+<symbol id="brandmark" viewBox="0 0 32 32"><circle cx="6.2" cy="4.5" r="1.53"/><circle cx="10.1" cy="4.5" r="1.53"/><circle cx="14.0" cy="4.5" r="1.53"/><circle cx="17.9" cy="4.5" r="1.53"/><circle cx="21.8" cy="4.5" r="1.53"/><circle cx="6.2" cy="8.35" r="1.53"/><circle cx="10.1" cy="8.35" r="1.53"/><circle cx="21.8" cy="8.35" r="1.53"/><circle cx="25.7" cy="8.35" r="1.53"/><circle cx="6.2" cy="12.2" r="1.53"/><circle cx="10.1" cy="12.2" r="1.53"/><circle cx="21.8" cy="12.2" r="1.53"/><circle cx="25.7" cy="12.2" r="1.53"/><circle cx="6.2" cy="16.05" r="1.53"/><circle cx="10.1" cy="16.05" r="1.53"/><circle cx="14.0" cy="16.05" r="1.53"/><circle cx="17.9" cy="16.05" r="1.53"/><circle cx="21.8" cy="16.05" r="1.53"/><circle cx="6.2" cy="19.9" r="1.53"/><circle cx="10.1" cy="19.9" r="1.53"/><circle cx="21.8" cy="19.9" r="1.53"/><circle cx="25.7" cy="19.9" r="1.53"/><circle cx="6.2" cy="23.75" r="1.53"/><circle cx="10.1" cy="23.75" r="1.53"/><circle cx="21.8" cy="23.75" r="1.53"/><circle cx="25.7" cy="23.75" r="1.53"/><circle cx="6.2" cy="27.6" r="1.53"/><circle cx="10.1" cy="27.6" r="1.53"/><circle cx="14.0" cy="27.6" r="1.53"/><circle cx="17.9" cy="27.6" r="1.53"/><circle cx="21.8" cy="27.6" r="1.53"/></symbol>
+</svg>
+<aside id="panel" class="popup" aria-label="筛选助手弹窗"><div class="popupBlue"><div class="popHead"><div class="popTitle"><div class="square"><svg><use href="#brandmark"/></svg></div><div><strong>筛选助手</strong><small>BOSS HELPER</small></div><span>0.7.3</span></div><button data-act="closePop" aria-label="关闭工具箱"><svg><use href="#cross"/></svg></button></div>
+<div class="popupLinks"><button data-act="guide">使用教程</button><button data-act="library">简历库</button><button data-act="settings">筛选设置</button></div>
+<div class="popupTabs"><button data-tab="0" aria-pressed="true">常用工具</button><button data-tab="1" aria-pressed="false">筛选结果</button><button data-tab="2" aria-pressed="false">更多工具</button></div></div>
+<div class="smalltip"><span id="tip"></span></div>
+<div class="quick" id="tiles"></div>
+<div class="popFoot"><button data-act="toggle"><svg><use href="#eye"/></svg><span id="popToggle">隐藏分析</span></button><button data-act="resume"><svg><use href="#file"/></svg>完整简历分析</button></div></aside><script src="popup.js"></script></body></html>

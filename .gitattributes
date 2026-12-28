@@ -1,0 +1,3 @@
+# Keep the original line endings of the published extension.
+extension/** -text
+*.png binary

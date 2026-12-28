@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "BOSS AI 筛选助手",
+  "version": "0.7.3",
+  "description": "在 BOSS 候选人列表就地筛选、查看匹配依据、对比和导出。支持完整简历分析与本地简历库。",
+  "permissions": [
+    "tabs",
+    "storage",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://*.zhipin.com/*",
+    "https://api.deepseek.com/*",
+    "https://api.openai.com/*",
+    "https://api.moonshot.cn/*",
+    "https://open.bigmodel.cn/*",
+    "https://dashscope.aliyuncs.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "BOSS AI 筛选助手",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/helper-16.png",
+      "32": "assets/helper-32.png",
+      "48": "assets/helper-48.png",
+      "128": "assets/helper-128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "side_panel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.zhipin.com/*"
+      ],
+      "js": [
+        "message_protocol.js",
+        "list_card_reader.js",
+        "current_resume_reader.js",
+        "content.js",
+        "ui_text_zh_cn.js",
+        "inline_styles.js",
+        "inline_scope.js",
+        "inline_identity.js",
+        "auto_queue.js",
+        "inline.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "icons": {
+    "16": "assets/helper-16.png",
+    "32": "assets/helper-32.png",
+    "48": "assets/helper-48.png",
+    "128": "assets/helper-128.png"
+  },
+  "options_page": "side_panel.html?settings"
+}

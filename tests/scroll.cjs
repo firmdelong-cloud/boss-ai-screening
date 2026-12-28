@@ -1,0 +1,92 @@
+const assert=require("node:assert/strict");
+const {run}=require("./browser.cjs"),{markup,card}=require("./fixture.cjs"),mock=require("./mock.cjs");
+run(async({ctx,sw,p,work})=>{
+  await mock(sw);
+  const errors=[];
+  ctx.on("weberror",e=>errors.push(e.error().message));
+  await p.fill("#deepseekApiKey","fake-key-never-sent");
+  await p.click("#saveDeepseekApiKey");await p.waitForSelector("#testScoring:enabled");
+  const b=await ctx.newPage();
+  b.setDefaultTimeout(5200);
+  const sent=()=>sw.evaluate(()=>testRequests.length);
+  const click=async s=>b.locator(s).first().click();
+  const open=async s=>{await click(s);await b.waitForSelector("dialog[open]")};
+  const go=async()=>{await click(".rowend .ok");await b.waitForSelector("dialog[open]",{state:"hidden"})};
+  const wait=async(s,n)=>{await b.waitForFunction(({s,n})=>[...document.querySelectorAll('.boss-helper-result,.boss-helper-toolbar')].reduce((a,el)=>a+(el.shadowRoot?.querySelectorAll(s).length||0),0)===n,{s,n})};
+  const keyCard=(i,text="服务维护",id=i)=>card(["虚构"+i,"电商运营","项目 "+i+" "+text,"直通车","投放"],i).replace('class="card-item"','class="card-item" data-geek-id="candidate-'+id+'"');
+  const add=async html=>b.evaluate(html=>document.querySelector("ul").insertAdjacentHTML("beforeend",html),html);
+  const page=(account="test-boss-775",role="电商运营",list=keyCard(1)+keyCard(2))=>markup
+    .replace("<header>",'<header data-boss-id="'+account+'">')
+    .replace("<section>",'<section><div id="role">'+role+' _ 临沂 20-40K</div>')
+    .replace(/<ul id="recommend-list">.*<\/ul>/,'<ul id="recommend-list">'+list+'</ul>')
+    .replace("margin:10px 0 0","margin:0 0 12px");
+  const batch=(offset,n=15)=>Array.from({length:n},(_,i)=>keyCard(offset+i)).join('');
+  let html=page(undefined,'电商运营',batch(0));
+  await b.route('**/*',r=>r.fulfill({status:200,contentType:'text/html;charset=utf-8',body:html}));
+  await b.setViewportSize({width:1200,height:820});
+  await b.goto('https://www.zhipin.com/web/frame/recommend/?jobid=fixture');
+  await wait('[data-state=todo]',15);
+  const startFollow=async()=>{
+    await open('[data-act=run]');
+    assert.equal(await b.locator('.follow').isChecked(),false);
+    await b.check('.follow');await b.fill('.follow-people','30');await b.fill('.follow-budget','36');
+    await b.screenshot({path:work+'/follow.png'});
+    await go();
+  };
+  const swap=async html=>b.evaluate(async html=>{
+    const ul=document.querySelector('ul');
+    ul.replaceChildren();
+    await new Promise(resolve=>setTimeout(resolve,570));
+    ul.innerHTML=html;
+  },html);
+  const scroll=async()=>{await b.mouse.move(550,650);await b.mouse.wheel(0,5600)};
+  // Previously, clean() permanently discarded the user's active grant while a spinner was visible.
+  await open('[data-act=auto]');await go();
+  await swap(batch(0)+batch(15,2));
+  await b.waitForSelector('[data-state=todo]');
+  assert.equal(await b.locator('[data-act=auto].active').count(),1,'自动补评不应被临时空列表中断');
+  await wait('.num',2);
+  assert.equal(await sent(),2);
+  await click('[data-act=auto]');
+  console.log("有加载间隙的旧入口仍能处理新增 2 人 OK");
+  html=page(undefined,'新职位',batch(100));
+  await b.reload();await wait('[data-state=todo]',15);
+  await sw.evaluate(()=>{self.rawFetch=self.fetch;self.fetch=async(...args)=>{const response=await self.rawFetch(...args);await new Promise(r=>setTimeout(r,85));return response}});
+  await startFollow();
+  await b.waitForSelector('[data-state=busy]');
+  await scroll();
+  await add(batch(115));
+  await wait('.num',30);
+  assert.equal(await sent(),32);
+  await b.waitForSelector('[data-act=auto].active');
+  await swap(batch(100,30)+batch(130));await scroll();
+  await wait('.num',45);
+  await b.waitForSelector('[data-act=auto]:not(.active)');
+  assert.equal(await sent(),47);
+  const ids=await sw.evaluate(()=>self.testRequests.slice(2).map(r=>r.session_candidate_id));
+  assert.equal(new Set(ids).size,45);
+  await add(keyCard(900));await b.waitForSelector('[data-act=single]');
+  assert.equal(await sent(),47);
+  console.log('先评 15 人，首批未结束时加入 15 人，列表重建后再加 15 人，45 个不同人只请求 45 次。到限自动停止且恢复单人入口 OK');
+  html=page(undefined,'另一岗位',batch(300));
+  await b.reload();await wait('[data-state=todo]',15);
+  await sw.evaluate(()=>{self.fetch=self.rawFetch});
+  await open('[data-act=run]');await go();await wait('.num',15);
+  await add(batch(315));
+  await scroll();await wait('[data-state=todo]',15);
+  await b.waitForTimeout(550);
+  assert.equal(await sent(),62);
+  assert.equal(await b.locator('[data-act=single]').count(),15);
+  console.log("未勾选续评时只发首次 15 人，新增 15 人自动识别但不自动扣费 OK");
+  await open('[data-act=auto]');await go();
+  await add(keyCard(500).replace('class="card-item"','style="display:none" class="card-item"'));
+  await b.waitForTimeout(350);
+  await b.evaluate(()=>document.querySelector('li:last-of-type').style.display='grid');
+  await scroll();await wait('.num',16);
+  assert.equal(await sent(),63);
+  await b.evaluate(()=>document.querySelector('#role').textContent='切换职位 _ 北京 20-40K');
+  await b.waitForSelector('[data-act=auto]:not(.active)');
+  await add(keyCard(501));await b.waitForTimeout(550);assert.equal(await sent(),63);
+  console.log('隐藏占位变成可见资料后补评，换岗不再提交 OK');
+  assert.deepEqual(errors,[]);
+});

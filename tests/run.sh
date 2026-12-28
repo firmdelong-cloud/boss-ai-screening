@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+export release="$(cd "$(dirname "$0")/.." && pwd)"
+export boss="${boss:-$release/extension}"
+export work="${work:-$(mktemp -d)}"
+echo "测试截图目录 $work"
+node "$release/tests/scope.cjs"
+mkdir -p "$work"
+inspect="$(mktemp -d "$work/inspect.XXXXXX")"
+cp -R "$boss/." "$inspect/"
+node -e 'const fs = require("fs"), p = process.argv[1]; fs.writeFileSync(p, fs.readFileSync(p, "utf8").replace("attachShadow({mode:\"closed\"})","attachShadow({mode:\"open\"})"));' "$inspect/inline.js"
+OPEN=1 boss="$inspect" node "$release/tests/check.cjs"
+node "$release/tests/check.cjs"
+OPEN=1 boss="$inspect" node "$release/tests/scoring.cjs"
+OPEN=1 boss="$inspect" node "$release/tests/lifecycle.cjs"
+OPEN=1 boss="$inspect" node "$release/tests/scroll.cjs"
+OPEN=1 boss="$inspect" node "$release/tests/theme.cjs"
+node "$release/tests/parts.cjs"
+
+node "$release/tests/guide.cjs"

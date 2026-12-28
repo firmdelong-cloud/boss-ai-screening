@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>简历库 · BOSS AI 筛选助手</title>
+  <link rel="stylesheet" href="resume_review.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="product-name">BOSS AI 筛选助手</p>
+      <h1>简历库</h1>
+    </div>
+    <div class="header-status">
+      <span id="providerStatus" class="status-indicator">正在读取 AI 配置</span>
+      <a href="side_panel.html?settings" target="_blank" rel="noopener">筛选设置</a>
+      <button id="openLibrarySettings" type="button" class="secondary">简历库设置</button>
+    </div>
+  </header>
+
+  <nav class="mode-tabs" aria-label="分析模式">
+    <button type="button" data-mode="DEEP_ANALYSIS" aria-pressed="true">深入分析</button>
+    <button type="button" data-mode="RANKING" aria-pressed="false">择优</button>
+    <button type="button" data-mode="COMPARISON" aria-pressed="false">对比</button>
+  </nav>
+
+  <main class="workspace">
+    <aside class="library-pane" aria-labelledby="libraryHeading">
+      <div class="pane-heading">
+        <div>
+          <h2 id="libraryHeading">本地简历库</h2>
+          <p id="libraryStatus" class="muted">尚未建立简历库</p>
+        </div>
+        <button id="unlockLibrary" type="button" class="secondary compact" hidden>解锁</button>
+      </div>
+      <label class="search-field">
+        <span>查找简历</span>
+        <input id="librarySearch" type="search" maxlength="120" placeholder="候选人或文件名">
+      </label>
+      <div id="resumeList" class="resume-list" role="list" aria-label="简历列表"></div>
+      <p id="emptyLibrary" class="empty-state">尚无简历。可在中间区域导入文件或粘贴文字。</p>
+    </aside>
+
+    <section class="document-pane" aria-labelledby="documentHeading">
+      <div class="pane-heading">
+        <div>
+          <h2 id="documentHeading">简历导入与预览</h2>
+          <p id="selectionStatus" class="muted">深入分析需要选择 1 份简历</p>
+        </div>
+        <button id="removeSelectedFromWorkbench" type="button" class="secondary compact" disabled>移出本次分析</button>
+      </div>
+
+      <section class="import-section" aria-labelledby="importHeading">
+        <div class="section-heading">
+          <h3 id="importHeading">添加完整简历</h3>
+          <span class="muted">上传文件或粘贴文字</span>
+        </div>
+        <label>候选人本地名称
+          <input id="localDisplayName" type="text" maxlength="120" placeholder="仅在本地显示和报告命名中使用">
+        </label>
+        <details id="candidateAssociationDetails" class="compact-details">
+          <summary>关联当前会话候选人（可选）</summary>
+          <label>选择当前会话候选人
+            <select id="candidateLinkSelect">
+              <option value="">不关联</option>
+            </select>
+          </label>
+        </details>
+        <div id="dropZone" class="resume-input-surface">
+          <div class="resume-input-toolbar">
+            <label for="pastedResumeText">
+              <strong>粘贴文字，或拖入简历文件</strong>
+              <span>自动识别 PDF、DOCX、TXT；扫描件和图片请先处理成可复制文字。</span>
+            </label>
+            <button id="chooseResumeFiles" type="button" class="secondary compact">选择文件</button>
+          </div>
+          <textarea id="pastedResumeText" rows="7" maxlength="80000" placeholder="在这里粘贴完整简历文字，也可以直接把简历文件拖进这个输入框。姓名、联系方式等只保存在本地；发送 AI 前会再次脱敏。"></textarea>
+          <input id="resumeFiles" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" multiple hidden>
+        </div>
+        <div class="import-actions">
+          <label class="checkbox-label"><input id="saveImportedResume" type="checkbox"> 保存到本地简历库</label>
+          <button id="addPastedResume" type="button">添加框内文字</button>
+        </div>
+      </section>
+
+      <div id="importFeedback" class="feedback" role="status" aria-live="polite" hidden></div>
+
+      <section class="preview-section" aria-labelledby="previewHeading">
+        <div class="preview-heading">
+          <h3 id="previewHeading">当前预览</h3>
+          <span id="previewMeta" class="muted">未选择简历</span>
+        </div>
+        <pre id="resumePreview" class="resume-preview">选择左侧简历后在此查看提取出的文字。</pre>
+      </section>
+    </section>
+
+    <section class="analysis-pane" aria-labelledby="analysisHeading">
+      <div class="pane-heading">
+        <div>
+          <h2 id="analysisHeading">AI 分析结果</h2>
+          <p id="analysisModeHint" class="muted">单份完整简历的深入分析</p>
+        </div>
+        <span id="analysisRunStatus" class="run-status">尚未分析</span>
+      </div>
+
+      <div class="analysis-controls">
+        <label>岗位配置（可选）
+          <select id="jobProfileSelect">
+            <option value="">不使用岗位，仅做通用分析</option>
+          </select>
+        </label>
+        <label class="checkbox-label"><input id="saveAnalysisResult" type="checkbox"> 保存本次分析结果</label>
+        <div class="analysis-actions">
+          <button id="runAnalysis" type="button" disabled>开始分析</button>
+          <button id="rerunAnalysis" type="button" class="secondary" disabled>重新分析</button>
+        </div>
+        <p id="cacheStatus" class="muted">相同简历、岗位、模式、Prompt 和 AI 服务可复用已保存结果。</p>
+      </div>
+
+      <div id="analysisFeedback" class="feedback" role="status" aria-live="polite" hidden></div>
+      <div id="analysisResult" class="analysis-result">
+        <p class="empty-state">完成分析后在此显示结果。</p>
+      </div>
+
+      <div class="report-actions">
+        <button id="exportAnalysisHtml" type="button" class="secondary" disabled>导出 HTML 报告</button>
+        <button id="exportRankingCsv" type="button" class="secondary" hidden disabled>导出排名 CSV</button>
+      </div>
+      <p class="ai-caution">AI 也会犯错，请谨慎使用。</p>
+    </section>
+  </main>
+
+  <dialog id="librarySetupDialog" class="modal">
+    <form method="dialog" id="librarySetupForm">
+      <h2>建立本地简历库</h2>
+      <p>只有勾选“保存到本地简历库”时，简历和分析结果才会持久化。</p>
+      <fieldset>
+        <legend>选择保护方式</legend>
+        <label class="mode-option"><input type="radio" name="libraryMode" value="DEVICE" checked> <span><strong>便利模式</strong><small>本机自动解锁；数据加密，密钥保存在当前浏览器配置中。</small></span></label>
+        <label class="mode-option"><input type="radio" name="libraryMode" value="PRIVACY"> <span><strong>隐私模式</strong><small>密码不保存；浏览器重启后需要重新解锁，忘记密码无法恢复。</small></span></label>
+      </fieldset>
+      <div id="setupPasswordFields" class="password-fields" hidden>
+        <label>本地解锁密码<input id="setupPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password"></label>
+        <label>确认密码<input id="setupPasswordConfirm" type="password" minlength="8" maxlength="128" autocomplete="new-password"></label>
+      </div>
+      <p id="setupFeedback" class="feedback" hidden></p>
+      <div class="dialog-actions">
+        <button id="cancelLibrarySetup" type="button" class="secondary">取消</button>
+        <button id="confirmLibrarySetup" type="submit">建立简历库</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="unlockDialog" class="modal">
+    <form method="dialog" id="unlockForm">
+      <h2>解锁简历库</h2>
+      <label>本地解锁密码<input id="unlockPassword" type="password" minlength="8" maxlength="128" autocomplete="current-password"></label>
+      <p id="unlockFeedback" class="feedback" hidden></p>
+      <div class="dialog-actions">
+        <button id="cancelUnlock" type="button" class="secondary">取消</button>
+        <button type="submit">解锁</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="librarySettingsDialog" class="modal">
+    <form method="dialog" id="librarySettingsForm">
+      <h2>简历库设置</h2>
+      <label>默认保存期限
+        <select id="retentionDays">
+          <option value="3">3 天</option>
+          <option value="7">7 天</option>
+          <option value="15" selected>15 天</option>
+          <option value="30">30 天</option>
+          <option value="90">90 天</option>
+          <option value="0">永不自动删除</option>
+        </select>
+      </label>
+      <p class="muted">从导入成功时开始计时。标记为永久保留的简历不自动删除；取消标记后从取消时重新计算默认期限。</p>
+      <fieldset>
+        <legend>保护方式</legend>
+        <label><input type="radio" name="settingsLibraryMode" value="DEVICE"> 便利模式</label>
+        <label><input type="radio" name="settingsLibraryMode" value="PRIVACY"> 隐私模式</label>
+      </fieldset>
+      <div id="switchPasswordFields" class="password-fields" hidden>
+        <label>设置新的本地解锁密码<input id="switchPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password"></label>
+        <label>确认密码<input id="switchPasswordConfirm" type="password" minlength="8" maxlength="128" autocomplete="new-password"></label>
+      </div>
+      <p id="settingsFeedback" class="feedback" hidden></p>
+      <div class="dialog-actions">
+        <button id="cancelLibrarySettings" type="button" class="secondary">取消</button>
+        <button type="submit">保存设置</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="vendor/mammoth.browser.min.js"></script>
+  <script src="message_protocol.js"></script>
+  <script src="resume_review_core.js"></script>
+  <script src="resume_review_storage.js"></script>
+  <script type="module" src="resume_review_page.mjs"></script>
+</body>
+</html>

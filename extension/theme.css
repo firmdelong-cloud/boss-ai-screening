@@ -1,0 +1,9 @@
+/* Extension pages. The list uses the same palette inside its shadow roots. */
+:root {
+  --blue: #002fa7;
+  --blue-hover: #002480;
+  --blue-tint: #ebf0ff;
+  --blue-soft: #f5f7ff;
+  --blue-line: #d5defa;
+  accent-color: var(--blue);
+}

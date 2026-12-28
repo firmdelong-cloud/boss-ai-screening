@@ -1,0 +1,44 @@
+@import url("theme.css");
+*{box-sizing:border-box}
+:root{--ink:#252c34;--soft:#606974;--dim:#848b94;--hair:#e9edf1;--page:#f5f6f8;--boss:#00b5b3;--hot:#ff572f;--line:#d9e0ed}
+body{margin:0;font:14px/1.5 "PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink);background:var(--page);-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font:inherit;color:inherit}
+button{border:0;background:transparent;cursor:pointer;padding:0;border-radius:3px;line-height:1.5;white-space:nowrap}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button:disabled{cursor:default;color:#adb5c4}
+button:not(:disabled):active{transform:translateY(1px)}
+svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;width:16px;height:16px;vertical-align:middle;flex:none}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0} label,input[type=checkbox]{cursor:pointer}
+input[type=checkbox]{accent-color:var(--blue);margin:0;height:14px;width:14px;vertical-align:-2px}
+a{color:var(--blue)}.wrap{max-width:1256px;margin:auto;padding:0 20px}
+.flex,.line,.scope,.headbar,.native,.tools,.counts,.metric,.card-top,.bio,.roles li,.cta,.datarow,.acts,.inline-value,.popHead,.popupTabs,.popupLinks,.popFoot,.popFoot button,.square,.quick,.tile,.popTitle,.itemHead,.rowend,.sbtn{display:flex;align-items:center}
+.square{height:26px;width:26px;justify-content:center;border-radius:4px;overflow:hidden;flex:none;color:white;background:var(--blue)}
+.square svg{width:88%;height:88%;stroke:none;fill:currentColor}
+.popup{width:372px;max-width:calc(100vw - 16px);position:fixed;z-index:10;right:max(12px,calc((100vw - 1216px)/2));top:49px;padding:6px;background:white;border-radius:8px;box-shadow:0 3px 18px #1c365f30,0 0 0 1px #1e3b6112;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;color:#45474d}
+.popupBlue{background:var(--blue);color:white;padding:16px 16px 0;border-radius:7px 7px 0 0}
+.popTitle .square{width:40px;height:40px;border-radius:8px;background:#fff;color:var(--blue);margin-right:8px}
+.popTitle strong{font-size:25px;font-weight:650;letter-spacing:1px;line-height:1.05}
+.popTitle small{display:block;font:600 8px/11px Arial,sans-serif;letter-spacing:2px;padding-left:2px;margin-top:3px}
+.popTitle span{font:600 12px Arial,sans-serif;margin-left:10px}.popHead>button{display:flex;align-items:center;justify-content:center;height:22px;width:22px;border:1px solid #ffffff73;border-radius:50%}
+.popupLinks{justify-content:space-between;padding:0 7px;margin:18px 0}
+.popupLinks button{position:relative;font-size:14px}.popupLinks button:hover,.popFoot button:hover{text-decoration:underline}
+.popupBlue button:focus-visible{outline-color:white}
+.popupTabs{background:#ffffff1f;border-radius:7px 7px 0 0}.popupTabs button{flex:1;font-size:15px;border-radius:6px 6px 0 0;padding:5px 4px}
+.popupTabs button[aria-pressed=true]{background:#fff;color:var(--blue);font-weight:600}
+.smalltip{text-align:right;margin:6px 0 8px;font-size:12px;color:#6c6c6c}
+.smalltip span{display:inline-block;background:#f4f4f4;padding:2px 7px;border-radius:4px}
+.quick{flex-wrap:wrap;align-content:flex-start;min-height:136px}
+.tile{width:25%;flex-direction:column;gap:7px;margin:0 0 15px;color:#646d7c;font-size:12px;line-height:17px}
+.tile:hover{color:var(--blue)}.tile i{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:7px;color:var(--blue);background:var(--blue-tint)}
+.tile[data-act=run] i,.tile:hover i,.tile:focus-visible i{background:var(--blue);color:white}
+.tile svg{width:20px;height:20px;stroke-width:1.8}
+.tile i b{position:absolute;right:-7px;top:-3px;border-radius:9px;min-width:14px;height:14px;background:#ff593b;color:white;font:10px/14px Arial,sans-serif}
+.popFoot{background:var(--blue-soft);height:40px;border-radius:0 0 7px 7px;margin-top:7px}
+.popFoot button{flex:1;gap:7px;justify-content:center;font-size:13px}.popFoot button+button{border-left:1px solid white}.popFoot button svg{color:var(--blue)}
+
+body{width:372px;background:#fff}.popup{position:static;box-shadow:none;max-width:none}
+.smalltip{min-height:22px;word-break:break-word;line-height:18px}.smalltip span{max-width:100%;white-space:normal}
+.smalltip .error{color:#a14216;background:#fff3e4}.popTitle span{font-size:14px}.tile{color:#545f6e}
+
+.popHead{justify-content:space-between}.popTitle span{margin-left:14px}
